@@ -36,7 +36,7 @@ object LauncherSettings : SettingsRegistry() {
      */
     val launcherColorTheme = enumSetting(
         "launcherColorTheme",
-        ColorThemeType.NEON_FUTURE
+        ColorThemeType.NEXUS
     )
 
     /**
@@ -98,11 +98,6 @@ object LauncherSettings : SettingsRegistry() {
      * 启动器视频背景音量
      */
     val videoBackgroundVolume = intSetting("videoBackgroundVolume", 0, 0..100)
-
-    /**
-     * Volume do jogo: percentual do volume de mídia do aparelho aplicado ao iniciar o jogo
-     */
-    val gameVolumePercent = intSetting("gameVolumePercent", 100, 0..100)
 
     /**
      * 启动器背景模糊效果

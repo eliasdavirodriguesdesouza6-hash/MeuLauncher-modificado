@@ -105,6 +105,7 @@ import com.movtery.zalithlauncher.ui.control.gyroscope.isGyroscopeAvailable
 import com.movtery.zalithlauncher.ui.control.hotbarPercentage
 import com.movtery.zalithlauncher.ui.control.input.TextInputMode
 import com.movtery.zalithlauncher.ui.control.mouse.SwitchableMouseLayout
+import com.movtery.zalithlauncher.ui.screens.game.elements.NexusLoadingCard
 import com.movtery.zalithlauncher.ui.screens.game.elements.DraggableGameBall
 import com.movtery.zalithlauncher.ui.screens.game.elements.ForceCloseOperation
 import com.movtery.zalithlauncher.ui.screens.game.elements.GameMenuSubscreen
@@ -915,73 +916,14 @@ private fun GameInfoBox(
         exit = fadeOut(),
         modifier = modifier
     ) {
-        BackgroundCard(
+        NexusLoadingCard(
             modifier = modifier,
-            influencedByBackground = false,
-            shape = MaterialTheme.shapes.extraLarge
-        ) {
-            Row {
-                Row(
-                    modifier = Modifier
-                        .weight(1f, fill = false)
-                        .padding(vertical = 16.dp)
-                        .padding(start = 16.dp),
-                    horizontalArrangement = Arrangement.spacedBy(16.dp)
-                ) {
-                    LoadingIndicator(
-                        modifier = Modifier.align(Alignment.CenterVertically)
-                    )
-
-                    //提示信息
-                    Column(
-                        modifier = Modifier.weight(1f, fill = false),
-                        verticalArrangement = Arrangement.spacedBy(2.dp)
-                    ) {
-                        Text(
-                            text = stringResource(R.string.game_loading),
-                            style = MaterialTheme.typography.bodyLarge
-                        )
-                        Text(
-                            text = stringResource(R.string.game_loading_version_name, versionName),
-                            style = MaterialTheme.typography.labelLarge
-                        )
-                        versionInfo?.let { info ->
-                            Text(
-                                text = stringResource(R.string.game_loading_version_info, info),
-                                style = MaterialTheme.typography.labelLarge
-                            )
-                        }
-                        renderer?.let {
-                            Row(
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
-                                Text(
-                                    text = stringResource(R.string.game_loading_renderer, it.name),
-                                    style = MaterialTheme.typography.labelLarge
-                                )
-                                if (it.isPlugin) {
-                                    LittleTextLabel(
-                                        modifier = Modifier.padding(start = 6.dp),
-                                        text = stringResource(R.string.generic_plugin)
-                                    )
-                                }
-                            }
-                        }
-                    }
-                }
-
-                IconButton(
-                    modifier = Modifier.padding(top = 4.dp, end = 4.dp),
-                    onClick = onClose
-                ) {
-                    Icon(
-                        modifier = Modifier.size(18.dp),
-                        painter = painterResource(R.drawable.ic_close),
-                        contentDescription = stringResource(R.string.generic_close)
-                    )
-                }
-            }
-        }
+            versionName = versionName,
+            versionInfo = versionInfo,
+            rendererName = renderer?.name,
+            rendererIsPlugin = renderer?.isPlugin == true,
+            onClose = onClose
+        )
     }
 }
 

@@ -142,7 +142,6 @@
     <string name="theme_color_urban_ash">Urban Ash</string>
     <!-- Option of the theme color setting in launcher settings -->
     <string name="theme_color_verdant_dawn">Silent Forest Dawn</string>
-    <string name="theme_color_neon_future">Neon Future</string>
     <!-- Title of the color picker dialog -->
     <string name="theme_color_picker_title">Color Picker</string>
     <!-- Button in the color picker dialog to edit the color as a hex code -->
@@ -2308,8 +2307,6 @@
     <!-- Description of the background element opacity setting -->
     <string name="settings_launcher_background_opacity_summary">Adjust the opacity of background elements for better visuals and to avoid conflicts with the background</string>
     <!-- Title of the background video volume slider in Launcher settings -->
-    <string name="settings_launcher_game_volume_title">Game Volume</string>
-    <string name="settings_launcher_game_volume_summary">Sets the device media volume to this percentage when the game starts. 100% is the maximum the device allows.</string>
     <string name="settings_launcher_background_video_volume_title">Background Video Volume</string>
     <!-- Description of the background video volume setting -->
     <string name="settings_launcher_background_video_volume_summary">When the background is a video, you can adjust the volume using this option.</string>
@@ -3249,4 +3246,11 @@
     <string name="note_weaver_room_size">Room size</string>
     <!-- Parameter slider in the NoteWeaver reverb effect -->
     <string name="note_weaver_damping">Damping</string>
+    <string name="theme_color_nexus">Lápis (Neon)</string>
+    <string-array name="nexus_loading_tips">
+        <item>Tip: install Sodium or a similar mod to get more FPS.</item>
+        <item>Tip: lower the resolution scale in Settings if the game stutters.</item>
+        <item>Tip: give the game more RAM when you play with many mods.</item>
+        <item>Tip: search mods by name and open one to read its full description.</item>
+    </string-array>
 </resources>

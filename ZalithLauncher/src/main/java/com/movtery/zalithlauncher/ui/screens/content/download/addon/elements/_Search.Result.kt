@@ -25,6 +25,9 @@ import androidx.compose.animation.expandHorizontally
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkHorizontally
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.border
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -470,6 +473,15 @@ fun ResultProjectLayout(
         shape = shape,
         color = color,
         contentColor = contentColor,
+        border = BorderStroke(
+            width = 1.dp,
+            brush = Brush.linearGradient(
+                listOf(
+                    MaterialTheme.colorScheme.primary.copy(alpha = 0.55f),
+                    MaterialTheme.colorScheme.tertiary.copy(alpha = 0.55f)
+                )
+            )
+        ),
         onClick = onClick
     ) {
         Row(
@@ -483,8 +495,14 @@ fun ResultProjectLayout(
                 modifier = Modifier.align(Alignment.CenterVertically),
             ) {
                 AddonIcon(
-                    modifier = Modifier.clip(shape = RoundedCornerShape(10.dp)),
-                    size = 72.dp,
+                    modifier = Modifier
+                        .clip(shape = RoundedCornerShape(16.dp))
+                        .border(
+                            width = 1.dp,
+                            color = MaterialTheme.colorScheme.primary.copy(alpha = 0.4f),
+                            shape = RoundedCornerShape(16.dp)
+                        ),
+                    size = 88.dp,
                     iconUrl = iconUrl
                 )
                 if (isInstalled) {
@@ -579,8 +597,8 @@ fun ResultProjectLayout(
                         //描述
                         Text(
                             text = description,
-                            style = MaterialTheme.typography.labelSmall,
-                            maxLines = 1,
+                            style = MaterialTheme.typography.bodySmall,
+                            maxLines = 3,
                             overflow = TextOverflow.Ellipsis
                         )
 

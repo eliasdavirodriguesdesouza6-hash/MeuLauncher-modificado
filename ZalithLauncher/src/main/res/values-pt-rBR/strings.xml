@@ -64,7 +64,6 @@
     <string name="theme_color_verdant_field">Crepúsculo Verdejante</string>
     <string name="theme_color_urban_ash">Cinzas Urbanas</string>
     <string name="theme_color_verdant_dawn">Amanhecer Silencioso na Floresta</string>
-    <string name="theme_color_neon_future">Neon Futurista</string>
     <string name="theme_color_picker_title">Seletor de cores</string>
     <string name="theme_color_picker_edit_hex">Editar Hex</string>
     <string name="theme_color_picker_edit_hex_invalid">Hex Inválido</string>
@@ -878,8 +877,6 @@
     <string name="settings_launcher_background_reset_message">Tem certeza de que deseja redefinir o fundo do launcher?</string>
     <string name="settings_launcher_background_opacity_title">Opacidade do Elemento de Fundo</string>
     <string name="settings_launcher_background_opacity_summary">Ajuste a opacidade dos elementos de fundo para melhor visualização e para evitar conflitos com o plano de fundo</string>
-    <string name="settings_launcher_game_volume_title">Volume do jogo</string>
-    <string name="settings_launcher_game_volume_summary">Define o volume de mídia do aparelho para esta porcentagem ao iniciar o jogo. 100% é o máximo que o aparelho permite.</string>
     <string name="settings_launcher_background_video_volume_title">Volume do vídeo de fundo</string>
     <string name="settings_launcher_background_video_volume_summary">Quando o plano de fundo for um vídeo, você pode ajustar o volume usando esta opção. (Caso o vídeo contenha áudio)</string>
     <string name="control_keyboard_bind_title">Tecla de atalho</string>
@@ -1552,4 +1549,11 @@
     <string name="settings_renderer_sfpew_plugin_layer_title">Camada de compatibilidade SFPEW (plugins de renderização)</string>
     <string name="settings_renderer_sfpew_plugin_layer_summary">Adiciona SimpleFPEWrapper ao renderizador plugins sem suporte a pipeline de função fixa para renderização legado da OpenGL 1.x/2.1</string>
     <string name="generic_retry">Tentar novamente</string>
+    <string name="theme_color_nexus">Lápis (Neon)</string>
+    <string-array name="nexus_loading_tips">
+        <item>Dica: instale o Sodium ou um mod parecido para ganhar mais FPS.</item>
+        <item>Dica: se o jogo estiver travando, diminua a escala de resolução nos Ajustes.</item>
+        <item>Dica: dê mais memória RAM ao jogo quando usar muitos mods.</item>
+        <item>Dica: busque mods pelo nome e abra um para ler a descrição completa.</item>
+    </string-array>
 </resources>

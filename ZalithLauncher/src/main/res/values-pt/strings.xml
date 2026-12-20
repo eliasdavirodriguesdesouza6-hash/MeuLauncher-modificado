@@ -1230,4 +1230,11 @@
     <string name="guide_joystick_events_lock_text4">Toque no botão para editar os eventos de acionamento</string>
     <string name="guide_joystick_events_events_text1">Os eventos acionáveis são os mesmos dos botões normais, com muita liberdade</string>
     <string name="guide_joystick_events_events_text2">Se quiser apenas controlar o jogo, edite as associações de teclas reais na secção “Chave”</string>
+    <string name="theme_color_nexus">Lápis (Neon)</string>
+    <string-array name="nexus_loading_tips">
+        <item>Dica: instale o Sodium ou um mod parecido para ganhar mais FPS.</item>
+        <item>Dica: se o jogo estiver travando, diminua a escala de resolução nos Ajustes.</item>
+        <item>Dica: dê mais memória RAM ao jogo quando usar muitos mods.</item>
+        <item>Dica: busque mods pelo nome e abra um para ler a descrição completa.</item>
+    </string-array>
 </resources>

@@ -579,69 +579,6 @@ private val verdantDawnDark = darkColorScheme(
     surfaceContainerHighest = surfaceContainerHighestDark.verdantDawn,
 )
 
-
-// Tema futurista: fundo quase preto azulado, ciano e violeta neon
-private val neonFutureDark = darkColorScheme(
-    primary = Color(0xFF00E5FF),
-    onPrimary = Color(0xFF00363D),
-    primaryContainer = Color(0xFF004F58),
-    onPrimaryContainer = Color(0xFF9CF0FF),
-    secondary = Color(0xFFB388FF),
-    onSecondary = Color(0xFF2E0F66),
-    secondaryContainer = Color(0xFF442A80),
-    onSecondaryContainer = Color(0xFFE8DDFF),
-    tertiary = Color(0xFFFF4DDB),
-    onTertiary = Color(0xFF5B0049),
-    tertiaryContainer = Color(0xFF7D0067),
-    onTertiaryContainer = Color(0xFFFFD8F1),
-    error = Color(0xFFFFB4AB),
-    onError = Color(0xFF690005),
-    errorContainer = Color(0xFF93000A),
-    onErrorContainer = Color(0xFFFFDAD6),
-    background = Color(0xFF070B14),
-    onBackground = Color(0xFFDDE6F5),
-    surface = Color(0xFF070B14),
-    onSurface = Color(0xFFDDE6F5),
-    surfaceVariant = Color(0xFF1B2540),
-    onSurfaceVariant = Color(0xFFB4C2DE),
-    outline = Color(0xFF5E7299),
-    outlineVariant = Color(0xFF26324F),
-    scrim = Color(0xFF000000),
-    inverseSurface = Color(0xFFDDE6F5),
-    inverseOnSurface = Color(0xFF1B2540),
-    inversePrimary = Color(0xFF006C7A),
-    surfaceDim = Color(0xFF070B14),
-    surfaceBright = Color(0xFF1F2A47),
-    surfaceContainerLowest = Color(0xFF040710),
-    surfaceContainerLow = Color(0xFF0C1220),
-    surfaceContainer = Color(0xFF111A2E),
-    surfaceContainerHigh = Color(0xFF17223B),
-    surfaceContainerHighest = Color(0xFF1D2A48),
-)
-
-private val neonFutureLight = lightColorScheme(
-    primary = Color(0xFF006C7A),
-    onPrimary = Color(0xFFFFFFFF),
-    primaryContainer = Color(0xFF9CF0FF),
-    onPrimaryContainer = Color(0xFF001F24),
-    secondary = Color(0xFF6A47B8),
-    onSecondary = Color(0xFFFFFFFF),
-    secondaryContainer = Color(0xFFE8DDFF),
-    onSecondaryContainer = Color(0xFF22005D),
-    tertiary = Color(0xFFA0007F),
-    onTertiary = Color(0xFFFFFFFF),
-    tertiaryContainer = Color(0xFFFFD8F1),
-    onTertiaryContainer = Color(0xFF3A002C),
-    background = Color(0xFFF4F8FF),
-    onBackground = Color(0xFF111A2E),
-    surface = Color(0xFFF4F8FF),
-    onSurface = Color(0xFF111A2E),
-    surfaceVariant = Color(0xFFDCE4F5),
-    onSurfaceVariant = Color(0xFF3A4660),
-    outline = Color(0xFF6B7794),
-    outlineVariant = Color(0xFFBCC6DD),
-)
-
 private fun customLight(
     color: Color,
     style: PaletteStyle,
@@ -694,7 +631,7 @@ fun ZalithLauncherTheme(
                 ColorThemeType.VERDANTFIELD -> verdantFieldDark
                 ColorThemeType.URBAN_ASH -> urbanAshDark
                 ColorThemeType.VERDANT_DAWN -> verdantDawnDark
-                ColorThemeType.NEON_FUTURE -> neonFutureDark
+                ColorThemeType.NEXUS -> nexusDarkScheme
                 ColorThemeType.CUSTOM -> customDark(
                     color = customColor,
                     style = customPaletteStyle
@@ -710,7 +647,7 @@ fun ZalithLauncherTheme(
                 ColorThemeType.VERDANTFIELD -> verdantFieldLight
                 ColorThemeType.URBAN_ASH -> urbanAshLight
                 ColorThemeType.VERDANT_DAWN -> verdantDawnLight
-                ColorThemeType.NEON_FUTURE -> neonFutureLight
+                ColorThemeType.NEXUS -> nexusLightScheme
                 ColorThemeType.CUSTOM -> customLight(
                     color = customColor,
                     style = customPaletteStyle
