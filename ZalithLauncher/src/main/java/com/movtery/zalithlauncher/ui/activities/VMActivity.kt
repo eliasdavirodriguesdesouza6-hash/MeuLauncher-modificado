@@ -498,7 +498,7 @@ class VMActivity : BaseAppCompatActivity(), SurfaceTextureListener {
         runCatching {
             val audio = getSystemService(android.media.AudioManager::class.java)
             val max = audio.getStreamMaxVolume(android.media.AudioManager.STREAM_MUSIC)
-            val target = (max * LauncherSettings.gameVolumePercent.getValue() / 100f).toInt().coerceIn(0, max)
+            val target = (max * 1f).toInt().coerceIn(0, max)
             audio.setStreamVolume(android.media.AudioManager.STREAM_MUSIC, target, 0)
         }
 
