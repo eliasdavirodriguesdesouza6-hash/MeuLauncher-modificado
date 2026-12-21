@@ -184,7 +184,7 @@ fun LauncherSettingsScreen(
                                 ColorThemeType.VERDANTFIELD -> stringResource(R.string.theme_color_verdant_field)
                                 ColorThemeType.URBAN_ASH -> stringResource(R.string.theme_color_urban_ash)
                                 ColorThemeType.VERDANT_DAWN -> stringResource(R.string.theme_color_verdant_dawn)
-                                ColorThemeType.NEXUS -> stringResource(R.string.theme_color_nexus)
+                                ColorThemeType.NEON_FUTURE -> stringResource(R.string.theme_color_neon_future)
                                 ColorThemeType.CUSTOM -> stringResource(R.string.generic_custom)
                             }
                         },
@@ -264,6 +264,17 @@ fun LauncherSettingsScreen(
                             valueRange = LauncherSettings.launcherBackgroundOpacity.floatRange,
                             suffix = "%",
                             enabled = backgroundViewModel.isValid,
+                            fineTuningControl = true
+                        )
+
+                        IntSliderSettingsCard(
+                            modifier = Modifier.fillMaxWidth(),
+                            position = CardPosition.Middle,
+                            unit = LauncherSettings.gameVolumePercent,
+                            title = stringResource(R.string.settings_launcher_game_volume_title),
+                            summary = stringResource(R.string.settings_launcher_game_volume_summary),
+                            valueRange = LauncherSettings.gameVolumePercent.floatRange,
+                            suffix = "%",
                             fineTuningControl = true
                         )
 

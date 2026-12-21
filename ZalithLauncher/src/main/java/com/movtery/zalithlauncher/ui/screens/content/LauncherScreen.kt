@@ -18,6 +18,8 @@
 
 package com.movtery.zalithlauncher.ui.screens.content
 
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
@@ -192,6 +194,9 @@ fun LauncherScreen(
                     navigateToVersions(version)
                 }
             }
+            val toModsScreen: () -> Unit = {
+                backStackViewModel.navigateToDownload(backStackViewModel.downloadModScreen)
+            }
 
             // 内容区域
             Row(modifier = Modifier.fillMaxSize()) {
@@ -253,7 +258,8 @@ fun LauncherScreen(
                         pickUpScale = { dragState.scale },
                         toAccountManageScreen = toAccountManageScreen,
                         toVersionManageScreen = toVersionManageScreen,
-                        toVersionSettingsScreen = toVersionSettingsScreen
+                        toVersionSettingsScreen = toVersionSettingsScreen,
+                        toModsScreen = toModsScreen
                     )
                 }
             }
@@ -559,6 +565,7 @@ private fun ActionMenuContent(
     toAccountManageScreen: () -> Unit,
     toVersionManageScreen: () -> Unit,
     toVersionSettingsScreen: () -> Unit,
+    toModsScreen: () -> Unit,
 ) {
     ConstraintLayout(
         modifier = Modifier
@@ -592,6 +599,53 @@ private fun ActionMenuContent(
                 },
             verticalArrangement = Arrangement.spacedBy(2.dp)
         ) {
+            BackgroundCard(
+                modifier = Modifier.fillMaxWidth(),
+                shape = MaterialTheme.shapes.extraLarge,
+                border = BorderStroke(
+                    width = 1.dp,
+                    brush = Brush.linearGradient(
+                        listOf(
+                            MaterialTheme.colorScheme.primary,
+                            MaterialTheme.colorScheme.tertiary
+                        )
+                    )
+                ),
+                onClick = toModsScreen,
+            ) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 16.dp, vertical = 14.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(14.dp)
+                ) {
+                    Icon(
+                        modifier = Modifier.size(30.dp),
+                        painter = painterResource(R.drawable.ic_extension_outlined),
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.primary
+                    )
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = stringResource(R.string.main_mods_button),
+                            style = MaterialTheme.typography.titleMedium,
+                            color = MaterialTheme.colorScheme.primary
+                        )
+                        Text(
+                            text = stringResource(R.string.main_mods_button_desc),
+                            style = MaterialTheme.typography.bodySmall
+                        )
+                    }
+                    Icon(
+                        modifier = Modifier.size(20.dp),
+                        painter = painterResource(R.drawable.ic_arrow_right_rounded),
+                        contentDescription = null
+                    )
+                }
+            }
+            Spacer(modifier = Modifier.height(4.dp))
+
             val accShape = rememberSettingsCardShape(CardPosition.Top)
             val bottomShape = rememberSettingsCardShape(CardPosition.Bottom)
 
@@ -711,7 +765,8 @@ private fun ActionMenu(
     modifier: Modifier = Modifier,
     toAccountManageScreen: () -> Unit = {},
     toVersionManageScreen: () -> Unit = {},
-    toVersionSettingsScreen: () -> Unit = {}
+    toVersionSettingsScreen: () -> Unit = {},
+    toModsScreen: () -> Unit = {}
 ) {
     val ctx = rememberAnimatedContext(isVisible = isVisible)
 
@@ -728,5 +783,6 @@ private fun ActionMenu(
         toAccountManageScreen = toAccountManageScreen,
         toVersionManageScreen = toVersionManageScreen,
         toVersionSettingsScreen = toVersionSettingsScreen,
+        toModsScreen = toModsScreen,
     )
 }
